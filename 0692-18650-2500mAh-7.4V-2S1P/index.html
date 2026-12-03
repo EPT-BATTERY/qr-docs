@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<!--
+  Self-contained mobile-first QR document page (qr-doc-publish skeleton).
+  No CDN / no webfonts. Batch field = URL bare query (?<value>), blank when absent.
+  Content copied from source xlsx; two documented typo corrections (600mAh->2500mAh,
+  DOC-EPT 14650-261203->DOC-EPT 0692-18650-2500mAh-7.4V 2S1P-261203) per user 2026-12-03.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>0692-18650-2500mAh-7.4V 2S1P · EU Compliance</title>
+<meta name="description" content="Shenzhen EPT Battery Co., Ltd. — Li-ion battery 0692-18650-2500mAh-7.4V 2S1P 7.4V 2500mAh 18.5Wh. Battery information, waste battery management and EU Declaration of Conformity.">
+<style>
+  :root{
+    --ink:#122a3f; --ink-2:#41586e; --ink-3:#78899a;
+    --line:#e3eaf1; --bg:#f2f6f9; --card:#fff;
+    --accent:#0d6d5b; --accent-soft:#e8f4f1; --hl:#fff9d6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    font-size:14.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  .wrap{max-width:800px;margin:0 auto;padding:0 16px}
+
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(242,246,249,.9);
+    backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line)}
+  .topbar .inner{max-width:800px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:10px}
+  .brandmark{width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+    background:linear-gradient(140deg,#0d6d5b,#0f8a70);color:#fff;font-size:11px;font-weight:700;
+    display:flex;align-items:center;justify-content:center}
+  .topbar .t{font-size:12.5px;font-weight:600;line-height:1.3}
+  .topbar .t small{display:block;font-weight:400;font-size:10.5px;color:var(--ink-3)}
+
+  .hero{color:#fff;padding:26px 0 30px;position:relative;overflow:hidden;
+    background:radial-gradient(120% 120% at 88% -10%, #16896f 0%, rgba(22,137,111,0) 55%),
+      linear-gradient(155deg,#0c2436 0%,#123c4d 55%,#0d5a52 100%)}
+  .kicker{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#9fd8c9;
+    font-weight:700;margin-bottom:11px;display:inline-flex;align-items:center;gap:7px}
+  .kicker:before{content:"";width:18px;height:1px;background:#9fd8c9}
+  .hero h1{margin:0;font-size:24px;line-height:1.3;font-weight:700;letter-spacing:-.2px}
+  .hero p.lead{margin:8px 0 0;color:#c3d9d5;font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+  .chip{font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.26);
+    color:#e7f3f0;background:rgba(255,255,255,.07);white-space:nowrap}
+  .chip.solid{background:#fff;color:#0c4e44;border-color:#fff;font-weight:600}
+
+  section{padding:26px 0 4px}
+  .sec-head{display:flex;align-items:baseline;gap:9px;margin-bottom:13px}
+  .sec-head .num{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--accent);
+    background:var(--accent-soft);padding:2px 8px;border-radius:6px;font-weight:700}
+  .sec-head h2{margin:0;font-size:16px;font-weight:700}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:2px 16px;box-shadow:0 1px 2px rgba(18,42,63,.04);margin-top:10px}
+  .row{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row .k{font-size:11.5px;color:var(--ink-3);line-height:1.45;margin-bottom:3px}
+  .row .v{font-size:13.5px;color:var(--ink);word-break:break-word;line-height:1.58}
+  .row .v b{font-weight:600}
+  @media (min-width:560px){
+    .row{display:flex;gap:14px;align-items:flex-start;padding:10px 0}
+    .row .k{flex:0 0 152px;width:152px;margin-bottom:0}
+    .row .v{flex:1}
+  }
+  .subhead{margin:0 -16px;padding:7px 16px;background:#f6f9fb;border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);font-size:12px;font-weight:700;color:var(--ink-2)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+  .hl{background:var(--hl);border-radius:3px;padding:1px 3px;display:inline-block}
+
+  .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0 0}
+  .kv .c{background:#fff;padding:11px 13px}
+  .kv .c .k{font-size:11px;color:var(--ink-3);margin-bottom:2px}
+  .kv .c .v{font-size:15px;font-weight:700}
+  .kv .c .v small{font-size:11px;font-weight:500;color:var(--ink-2);margin-left:2px}
+  .kv .c.wide{grid-column:1 / -1}
+  .kv .c.wide .v{font-size:13px;font-weight:500}
+
+  /* Batch field — first block of the page body */
+  .qrpanel{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px;box-shadow:0 1px 2px rgba(18,42,63,.04);margin-top:12px}
+  .qrpanel .qk{font-size:11.5px;color:var(--ink-3);margin-bottom:5px}
+  .batch-value{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:14px;letter-spacing:.2px;color:var(--ink);background:#fbfdfe;
+    border:1px solid var(--line);border-radius:9px;padding:10px 12px;line-height:1.5;
+    word-break:break-all}
+  .batch-hint{font-size:11px;color:var(--ink-3);margin-top:7px;line-height:1.5}
+
+  .langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  @media (min-width:560px){.langs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .lang{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;
+    display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink);cursor:pointer}
+  .lang .pg{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--accent);
+    background:var(--accent-soft);border-radius:5px;padding:1px 6px;flex:0 0 auto}
+  .lang .nat{margin-left:auto;font-size:10.5px;color:var(--ink-3);max-width:52%;
+    text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  .lb{position:fixed;inset:0;z-index:100;background:#0a0f14;display:none;
+    flex-direction:column;justify-content:center}
+  .lb.on{display:flex}
+  .lb img{max-width:100%;max-height:88vh;object-fit:contain;margin:0 auto}
+  .lb .bar{position:absolute;top:0;left:0;right:0;padding:12px 16px;display:flex;
+    justify-content:space-between;color:#cfe0dd;font-size:12px}
+  .lb .bar button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:8px;
+    padding:6px 12px;font-size:13px}
+
+  footer{padding:26px 0 40px;color:var(--ink-3);font-size:11.5px;text-align:center;line-height:1.7}
+
+  .guide{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px;box-shadow:0 1px 2px rgba(18,42,63,.04);margin-top:10px}
+  .guide h3{margin:0 0 6px;font-size:14.5px;font-weight:700}
+  .guide p{margin:0 0 10px;font-size:13.5px;color:var(--ink-2)}
+  .sym{margin:12px auto 4px;max-width:300px}
+  .docimg{margin:14px auto;max-width:520px;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="inner">
+  <div class="brandmark">EPT</div>
+  <div class="t">Battery Information &amp; EU DoC<small>0692-18650-2500mAh-7.4V 2S1P · 7.4V</small></div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">EU Compliance</div>
+  <h1>0692-18650-2500mAh-7.4V 2S1P</h1>
+  <p class="lead">Li-ion battery · Shenzhen EPT Battery Co., Ltd.</p>
+  <div class="chips">
+    <span class="chip solid">7.4V</span>
+    <span class="chip">2500mAh</span>
+    <span class="chip">18.5Wh</span>
+    <span class="chip">Li-ion NCM</span>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+  <!-- Batch number/serial number: value injected from URL bare query, blank when absent -->
+  <section id="batch" style="padding-top:18px">
+    <div class="qrpanel">
+      <div class="qk">Batch number/serial number</div>
+      <div class="batch-value" id="batch-value"></div>
+      <div class="batch-hint">eg：2026120300002 &nbsp;Append the value to the page URL as ?&lt;value&gt; to display it here.</div>
+      <div class="qr-actions" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn" id="copy-url" style="flex:1;min-width:120px;appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;padding:9px 12px;font-size:12.5px;cursor:pointer;font-weight:600">Copy link</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="info">
+    <div class="sec-head"><span class="num">I</span><h2>General Information of Batteries</h2></div>
+    <div class="card">
+      <div class="subhead">1 &nbsp;Manufacturer Information</div>
+      <div class="row"><div class="k">Battery manufacturer</div><div class="v"><b>Shenzhen EPT Battery Co., Ltd.</b></div></div>
+      <div class="row"><div class="k">Trademark</div><div class="v">EPT</div></div>
+      <div class="row"><div class="k">Manufacturer's address</div><div class="v"><span class="sm">Building3, Huan cheng Industrial Park, No, 41 Dalang north road, Dalang Street, Longhua District. Shenzhen CityGuangdong Province, P.R.China</span></div></div>
+      <div class="row"><div class="k">E-mail</div><div class="v">www.ept-battery.com</div></div>
+      <div class="row"><div class="k">Postal Code</div><div class="v">518109</div></div>
+      <div class="row"><div class="k">Website</div><div class="v">www.ept-battery.com</div></div>
+    </div>
+
+    <div class="card">
+      <div class="subhead">2 &nbsp;Battery Category &amp; Identification</div>
+      <div class="row"><div class="k">Battery Category</div><div class="v">Portable Battery</div></div>
+      <div class="row"><div class="k">Product name</div><div class="v">Li-ion battery</div></div>
+      <div class="row"><div class="k">Model</div><div class="v">0692-18650-2500mAh-7.4V 2S1P</div></div>
+      <div class="row"><div class="k">Nominal voltage</div><div class="v">7.4V</div></div>
+      <div class="row"><div class="k">Rated capacity</div><div class="v">2500mAh</div></div>
+      <div class="row"><div class="k">Rated energy</div><div class="v">18.5Wh</div></div>
+      <div class="row"><div class="k">Batch number/serial number</div><div class="v">eg：2026120300002</div></div>
+    </div>
+
+    <div class="kv">
+      <div class="c"><div class="k">Place of Manufacture</div><div class="v" style="font-size:13px">Shenzhen, China</div></div>
+      <div class="c"><div class="k">Date of Manufacture</div><div class="v" style="font-size:13px">On the battery label eg:20261203</div></div>
+      <div class="c"><div class="k">Weight</div><div class="v" style="font-size:13px">90.5g</div></div>
+      <div class="c"><div class="k">Capacity</div><div class="v">2500mAh</div></div>
+      <div class="c wide"><div class="k">Chemical Composition</div><div class="v">Li-ion NCM</div></div>
+      <div class="c wide"><div class="k">Hazardous Substances (excl. Hg/Cd/Pb)</div><div class="v">Cobalt, Nickel, 1,3-Propanesultone, Lithiumcompounds (none above limit)</div></div>
+      <div class="c wide"><div class="k">Usable Extinguishing Agent</div><div class="v">Dry powder fire extinguishers, carbon dioxide fire extinguishers</div></div>
+      <div class="c wide"><div class="k">Critical Raw Materials &gt;0.1% w/w</div><div class="v">Cobalt,Lithium ,Manganese,Natural Graphite,Nickel,Copper</div></div>
+    </div>
+  </section>
+
+  <section id="waste">
+    <div class="sec-head"><span class="num">II</span><h2>Waste Battery Management</h2></div>
+    <div class="guide">
+      <h3>1. Description of Hazardous Substances</h3>
+      <p>This battery does not contain mercury, cadmium or lead exceeding the regulatory limits. The lithium-ion electrolyte contained may cause fire when damaged. Do not puncture or throw it into the fire.</p>
+      <div class="sym" style="text-align:center">
+        <img src="img/symbols.png" alt="Separate collection symbol (crossed-out wheeled bin)" loading="lazy" decoding="async" style="max-width:220px">
+        <p style="font-size:12px;color:var(--ink-2)">The battery collects the symbol separately</p>
+      </div>
+      <h3>2. Correct classification and placement guidelines</h3>
+      <p>Do not discard in household garbage or mixed garbage<br>Please place the used batteries in the designated battery recycling bins or return them to the retailer's recycling points.</p>
+      <h3>3. Environmental and Health Impacts of Improper Disposal</h3>
+      <p>Heavy metals (e.g., lead, cadmium, mercury) may leak into soil and groundwater, contaminating water sources and ecosystems<br> Damaged or overheated lithium batteries may catch fire, causing air pollution and fire hazards<br>Hazardous substances enter the human body through the food chain, potentially damaging kidneys and the nervous system over time<br>Toxic fumes from incineration can irritate the respiratory tract and harm health</p>
+    </div>
+  </section>
+
+  <section id="doc">
+    <div class="sec-head"><span class="num">III</span><h2>EU Declaration of Conformity</h2></div>
+    <div class="card">
+      <div class="subhead">Document number: DOC-EPT 0692-18650-2500mAh-7.4V 2S1P-261203</div>
+      <div class="row"><div class="k">1. Battery Category & Identification</div><div class="v">Portable Battery · Rechargeable Li-ion Battery · 0692-18650-2500mAh-7.4V 2S1P · 7.4V, 2500mAh, 18.5Wh<br>Batch number/serial number: Refer to the production date marked on the battery label, e.g. 20261203</div></div>
+      <div class="row"><div class="k">2. Manufacturer Information</div><div class="v">Shenzhen EPT Battery Co., Ltd.<br>Building3, Huan cheng Industrial Park, No, 41 Dalang north road, Dalang Street, Longhua District. Shenzhen CityGuangdong Province, P.R.China<br>E-mail: info@ept-battery.com &nbsp; Postal Code: 518109 &nbsp; Website: www.ept-battery.com<br>Importer information: same as the end product</div></div>
+      <div class="row"><div class="k">3.</div><div class="v">The above referenced product is in conformity with the applicable requirements of the following regulations:(EU) 2023/1542 ,declaration of conformity is issued under the sole responsibility of the manufacturer(Jiangsu EPT Battery Co., Ltd.)</div></div>
+      <div class="row"><div class="k">4. Object of the declaration (description of the battery and identification allowing traceability, and which may, where appropriate, include an image of the battery):</div><div class="v">Refer to the battery photograph below and the markings on the battery label for the description and identification allowing traceability.
+        <div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap">
+          <img class="docimg" src="img/battery1.png" alt="Battery with label" loading="lazy" decoding="async" style="max-width:300px;margin:0">
+        </div>
+      </div></div>
+      <div class="row"><div class="k">5.</div><div class="v">The object of the declaration described in point 4 is in conformity with the relevantlegislation.(reference to the other Union acts applied)<div style="margin-top:8px">Regulation (EC) No 1907/2006--REACH<br>Regulation (EU) 2023/1542 — Batteries and waste batteries<br>UN 38.3— Transport safety of lithium batteries</div></div></div>
+      <div class="row"><div class="k">6.</div><div class="v">References to the relevant harmonised standards or the common specifications used or references to the other technical specifications in relation to which conformity is declared:<div style="margin-top:6px">EN 62133-2:2017/A1:2021</div></div></div>
+      <div class="row"><div class="k">7. Additional information</div><div class="v">Signed for and on behalf of:<br>(place and date of issue):<br>(name, function) (signature)<br><img class="docimg" src="img/signature.png" alt="Signed declaration with company stamp" loading="lazy" decoding="async"></div></div>
+    </div>
+    <div class="card">
+      <div class="subhead">Conformity Marking</div>
+      <div style="display:flex;gap:18px;align-items:center;justify-content:center;padding:14px;flex-wrap:wrap">
+        <img class="docimg" src="img/ce.png" alt="CE conformity marking" loading="lazy" decoding="async" style="max-width:130px;margin:0">
+        <img class="docimg" src="img/bin.png" alt="Separate collection symbol" loading="lazy" decoding="async" style="max-width:110px;margin:0">
+        <img class="docimg" src="img/pse.png" alt="PSE marking" loading="lazy" decoding="async" style="max-width:130px;margin:0">
+      </div>
+    </div>
+  </section>
+
+  <section id="pages">
+    <div class="sec-head"><span class="num">IV</span><h2>Original Markings</h2></div>
+    <div class="langs" id="langs"></div>
+  </section>
+
+</main>
+
+<div class="lb" id="lb">
+  <div class="bar"><span id="lbT"></span><button id="lbX">Close</button></div>
+  <img id="lbI" alt="">
+</div>
+
+<footer>Shenzhen EPT Battery Co., Ltd.<br>www.ept-battery.com</footer>
+
+<script>
+(function(){
+  var val = document.getElementById('batch-value');
+  var q = location.search.replace(/^\?/, '');
+  try { q = decodeURIComponent(q); } catch(e){}
+  q = q.replace(/\+/g, ' ').trim();
+  if (q) val.textContent = q;
+  document.getElementById('copy-url').addEventListener('click', function(){
+    var t = location.href, ok = false;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){}, function(){});
+      ok = true;
+    }
+    if (!ok){
+      var ta = document.createElement('textarea'); ta.value = t;
+      ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta);
+    }
+    var b = this; var old = b.textContent; b.textContent = 'Copied!';
+    setTimeout(function(){ b.textContent = old; }, 1200);
+  });
+})();
+
+(function(){
+  var PAGES = [
+    {p:1, code:'SYM', nm:'Separate collection symbol (labels)'},
+    {p:2, code:'CE', nm:'CE conformity marking (DoC)'},
+    {p:3, code:'SYM', nm:'Separate collection symbol (DoC)'},
+    {p:4, code:'PSE', nm:'PSE marking (DoC)'},
+    {p:5, code:'SIGN', nm:'Signed declaration (stamp)'},
+    {p:6, code:'IMG', nm:'Battery with label'}
+  ];
+  var SRC = ['symbols.png','ce.png','bin.png','pse.png','signature.png','battery1.png'];
+  var wrap = document.getElementById('langs'), cur = 0;
+  PAGES.forEach(function(it, i){
+    var d = document.createElement('div');
+    d.className = 'lang';
+    d.innerHTML = '<span class="pg">p' + (i+1) + '</span><span>' + it.nm +
+                  '</span><span class="nat">' + it.code + '</span>';
+    d.onclick = function(){ open(i); };
+    wrap.appendChild(d);
+  });
+  var lb = document.getElementById('lb'), img = document.getElementById('lbI'),
+      tt = document.getElementById('lbT'), docimgs = document.querySelectorAll('.docimg');
+  function open(i){
+    cur = i; img.src = 'img/' + SRC[i];
+    tt.textContent = PAGES[i].nm + ' · p' + (i+1);
+    lb.classList.add('on'); document.body.style.overflow = 'hidden';
+  }
+  function close(){ lb.classList.remove('on'); document.body.style.overflow = ''; }
+  document.getElementById('lbX').onclick = close;
+  lb.onclick = function(e){ if (e.target === lb) close(); };
+  docimgs.forEach(function(di){
+    var s = di.src;
+    var idx = s.indexOf('signature')>=0?4:s.indexOf('battery1')>=0?5:s.indexOf('pse')>=0?3:s.indexOf('ce')>=0?1:s.indexOf('bin')>=0?2:0;
+    di.onclick = function(){ open(idx); };
+  });
+  var x0 = null;
+  lb.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) < 50) return;
+    var n = cur + (dx < 0 ? 1 : -1);
+    if (n >= 0 && n < PAGES.length) open(n);
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
