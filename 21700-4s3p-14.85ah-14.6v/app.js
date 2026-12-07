@@ -32,7 +32,7 @@
     { num: 7, l: 'lblChemical', v: 'Li-ion NCM' },
     { num: 8, l: 'lblHazardous', v: '@valHazardous' },
     { num: 9, l: 'lblExtinguishing', v: 'Dry powder fire extinguishers, carbon dioxide fire extinguishers' },
-    { num: 10, l: 'lblRaw', v: 'Li,Ni,Co,C,Mn' }
+    { num: 10, l: 'lblRaw', v: 'Li:2.6% Al:5%,Cu:8.5%,Fe:9%,Ni:11%,Co :3.2%,Mn:2.7%,C:26%' }
   ];
 
   var snapshotFields = [
