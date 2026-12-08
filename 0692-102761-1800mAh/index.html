@@ -224,7 +224,7 @@ This product complies with Annex XVII of the REACH Regulation (EC)1907/2006 the 
       </div></div>
       <div class="row"><div class="k">5. Conformity</div><div class="v">The object of the declaration described in point 4 is in conformity with the relevantlegislation.(reference to the other Union acts applied)<div style="margin-top:8px">Regulation (EC) No 1907/2006--REACH<br>Regulation (EU) 2023/1542 — Batteries and waste batteries<br>UN 38.3— Transport safety of lithium batteries</div></div></div>
       <div class="row"><div class="k">6. Harmonised standards</div><div class="v">References to the relevant harmonised standards or the common specifications used or references to the other technical specifications in relation to which conformity is declared:<div style="margin-top:6px">EN 62133-2:2017/A1:2021</div></div></div>
-      <div class="row"><div class="k">7. Signing Information</div><div class="v">Signed for and on behalf of:<br>(place and date of issue):<br>(name, function) (signature)</div></div>
+      <div class="row"><div class="k">7. Signing Information</div><div class="v">Signed for and on behalf of:<br>(place and date of issue):<br>(name, function) (signature)<br><img class="docimg" src="img/signature.png" alt="Signed declaration with company stamp" loading="lazy" decoding="async"></div></div>
     </div>
     <div class="card">
       <div class="subhead">Conformity Marking</div>
@@ -280,9 +280,10 @@ This product complies with Annex XVII of the REACH Regulation (EC)1907/2006 the 
     {p:2, code:'CE', nm:'CE conformity marking'},
     {p:3, code:'SYM', nm:'Separate collection symbol (DoC)'},
     {p:4, code:'IMG', nm:'Battery photograph 1'},
-    {p:5, code:'IMG', nm:'Battery photograph 2'}
+    {p:5, code:'IMG', nm:'Battery photograph 2'},
+    {p:6, code:'SIGN', nm:'Signed declaration (stamp)'}
   ];
-  var SRC = ['symbols.png','ce.png','bin.png','battery1.jpeg','battery2.jpeg'];
+  var SRC = ['symbols.png','ce.png','bin.png','battery1.jpeg','battery2.jpeg','signature.png'];
   var wrap = document.getElementById('langs'), cur = 0;
   PAGES.forEach(function(it, i){
     var d = document.createElement('div');
@@ -304,7 +305,7 @@ This product complies with Annex XVII of the REACH Regulation (EC)1907/2006 the 
   lb.onclick = function(e){ if (e.target === lb) close(); };
   docimgs.forEach(function(di){
     var s = di.src;
-    var idx = s.indexOf('battery2')>=0?4:s.indexOf('battery1')>=0?3:s.indexOf('ce')>=0?1:s.indexOf('bin')>=0?2:0;
+    var idx = s.indexOf('signature')>=0?5:s.indexOf('battery2')>=0?4:s.indexOf('battery1')>=0?3:s.indexOf('ce')>=0?1:s.indexOf('bin')>=0?2:0;
     di.onclick = function(){ open(idx); };
   });
   var x0 = null;
