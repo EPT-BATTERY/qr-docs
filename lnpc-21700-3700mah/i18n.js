@@ -130,7 +130,7 @@ window.I18N = {
   "en": {
     "langLabel": "Language",
     "siteTitle": "Product Compliance Information",
-    "heroTitle": "Rechargeable Li-ion Battery",
+    "heroTitle": "Rechargeable Lithium-ion Battery",
     "heroSubtitle": "Product compliance and battery management information in accordance with Regulation (EU) 2023/1542",
     "navGeneral": "General Information",
     "navWaste": "Waste Battery Management",
@@ -163,7 +163,7 @@ window.I18N = {
     "lblRaw": "Critical Raw Materials >0.1% w/w",
     "lblCodeDate": "Code Date Note",
     "valCategory": "Portable Battery",
-    "valProductName": "Rechargeable Li-ion Battery",
+    "valProductName": "Rechargeable Lithium-ion Battery",
     "valBatch": "Refer to the production date marked on the battery label, e.g. E150140724C5A0001",
     "valPlace": "Shenzhen, China",
     "valDateMan": "On the battery label, eg: 2024 12 05",
