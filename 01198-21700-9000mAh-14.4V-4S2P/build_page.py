@@ -152,6 +152,10 @@ PAGE = """<!DOCTYPE html>
 
   <section id="doc">
     <div class="sec-head"><span class="num">III</span><h2>EU Declaration of Conformity</h2></div>
+    <div class="guide" style="margin-top:0">
+      <h3>%(DOC_A30)s</h3>
+      <p>%(DOC_A31)s</p>
+    </div>
     <div class="card">
       <div class="subhead">Document number: %(DOCNO)s</div>
       <div class="row"><div class="k">1. %(DOC_1_TITLE)s</div><div class="v">%(DOC1_CAT)s · %(DOC1_PNAME)s · %(DOC1_MODEL)s · %(DOC1_VOLT)s, %(DOC1_CAP)s, %(DOC1_ENERGY)s<br>Batch number/serial number: %(DOC_BATCH)s</div></div>
@@ -285,6 +289,8 @@ f = {
     "WASTE_E_SYM1": v(s1, "D26"), "WASTE_E_SYM2": v(s1, "D27"),
     "WASTE_F": v(s1, "A28") + " " + v(s1, "B28"), "WASTE_F_TEXT": v(s1, "C28").replace("\n", "<br>"),
     "DOCNO": DOCNO,
+    # Section III intro lines A30/A31 (added to source by user 2026-12-09; sync requested).
+    "DOC_A30": v(s1, "A30"), "DOC_A31": v(s1, "A31"),
     "DOC_1_TITLE": v(d, "B4"), "DOC1_CAT": v(d, "D4"), "DOC1_PNAME": v(d, "D5"),
     "DOC1_MODEL": DISPLAY_MODEL, "DOC1_VOLT": v(d, "D6"), "DOC1_CAP": CAP,
     "DOC1_ENERGY": v(d, "H6"), "DOC_BATCH": v(d, "D7"),
@@ -321,10 +327,8 @@ ALLOWED = {
     "Ⅱ.Waste Battery Management",
     "EU Declaration of Conformity",   # rendered as section head without the A2 literal
     "16+64",                          # K8 stray cell, not compliance content
-    # New Sheet1 A30/A31 (row after Waste, section III intro). User asked on
-    # 2026-12-09 to update ONLY the Waste section; section III left untouched.
-    "Ⅲ.EU Declaration of Conformity",
-    "This product has been assessed and is confirmed to comply with the enforceable requirements of Article 6 (Restrictions on substances) and Article 13 (labelling and general information) of Regulation (EU) 2023/1542 of the European Parliament and of the Council on the sustainability, safety, labelling and information of batteries.",
+    # A30/A31 (section III intro) are now rendered above the DoC card, so they
+    # are covered by the normal completeness check (no longer whitelisted).
 }
 missing = []
 for ws in (s1, d):
