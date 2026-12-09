@@ -1,18 +1,22 @@
 # -*- coding: utf-8 -*-
 """Build qr-docs page: 18500 1600mAh 3.7V 1S1P (PSE).
 
-Source PDF: 王工-18500-1600mAh-1S1P-PSE 欧盟QR-1208.pdf (2 pages).
-  - Page 1 = Battery Information; Page 2 = EU Declaration of Conformity.
-  - NO Waste Battery Management section (PDF has none); structure mirrors _ref/18500.html.
+Source (2026-12-09 updated, same slug/URL): 王工-18500-1600mAh-1S1P欧盟QR含PSE标识.docx
+(previously built from 王工-18500-1600mAh-1S1P-PSE 欧盟QR-1208.pdf).
+  - P1 = Battery Information; P2 = EU Declaration of Conformity.
+  - NO Waste Battery Management section (source has none); structure mirrors _ref/18500.html.
   - Battery model (body + DoC item1) = '18500' verbatim. Per user 2026-12-09 ruling:
     Model shows exactly the source file's model string — no EPT prefix, no customer code,
     no 1S1P/PSE suffix (those only distinguish the slug/file name).
-  - E-mail: PDF original is info2@ept-battery.com; user 2026-12-09 ruled all pages use
+  - Cell marking line '1INR19/51 Red"+ " Black"-" Yellow"T"' is rendered verbatim in the
+    Polarity row (word source puts the type code on the same line as the polarity marks).
+  - E-mail: docx original is info2@ept-battery.com; user 2026-12-09 ruled all pages use
     info@ept-battery.com → use info@.
-  - DOC numbering: PDF DoC has NO Document number field → none added.
-  - Signature: DoC item7 is text only (no signed/stamped image in PDF).
+  - DOC numbering: source DoC has NO Document number field → none added.
+  - Signature: DoC item7 is text only (no signed/stamped image in source).
   - Conformity: crossed-bin + CE + Dry Chemical on page 1; battery label image (p2, item4)
-    contains PSE (株式会社IBIS), QR, CE, crossed-bin, Li-ion 20 recycle mark.
+    now shows PSE (ヤーマン株式会社), KC (YU10910-26001), QR, CE, crossed-bin, Li-ion 20.
+  - "III Original Pages" shows this docx exported to PDF and rendered (img/p1.png, p2.png).
   - Content copied verbatim, including source typos (Teleyant / conformitv is deelared /
     2023/l542 / No, 4I / crush,heat).
 Template: _ref/18500.html (EN single file, batch bare query, blank when absent, no CDN).
@@ -124,9 +128,10 @@ PAGE = """<!DOCTYPE html>
         <img class="docimg" src="img/bin.png" alt="Crossed-out wheeled bin — separate collection" loading="lazy" decoding="async" style="max-width:90px;margin:0">
         <img class="docimg" src="img/ce.png" alt="CE conformity marking" loading="lazy" decoding="async" style="max-width:90px;margin:0">
         <img class="docimg" src="img/drychem.png" alt="Usable extinguishing agent: Dry Chemical" loading="lazy" decoding="async" style="max-width:100px;margin:0">
-        <img class="docimg" src="img/battery_label.jpeg" alt="Battery label with PSE, QR, CE, crossed-bin and Li-ion 20 marks" loading="lazy" decoding="async" style="max-width:260px;margin:0">
+        <img class="docimg" src="img/battery_label.png" alt="Battery label with PSE, KC, QR, CE, crossed-bin and Li-ion 20 marks" loading="lazy" decoding="async" style="max-width:320px;margin:0">
       </div>
-      <div class="row"><div class="k">PSE marking</div><div class="v">PSE (株)株式会社IBIS — shown on the battery label image above.</div></div>
+      <div class="row"><div class="k">PSE marking</div><div class="v">PSE ヤーマン株式会社 — shown on the battery label image above.</div></div>
+      <div class="row"><div class="k">KC marking</div><div class="v">KC YU10910-26001 — shown on the battery label image above.</div></div>
     </div>
   </section>
 
@@ -137,7 +142,7 @@ PAGE = """<!DOCTYPE html>
       <div class="row"><div class="k">2. Name and address of the manufacturer</div><div class="v">%(DOC2)s</div></div>
       <div class="row"><div class="k">3.</div><div class="v">%(DOC3)s</div></div>
       <div class="row"><div class="k">4. %(DOC4_TITLE)s</div><div class="v">%(DOC4)s
-        <div style="margin-top:8px"><img class="docimg" src="img/battery_label.jpeg" alt="Battery with label (object of the declaration)" loading="lazy" decoding="async" style="max-width:340px;margin:0"></div>
+        <div style="margin-top:8px"><img class="docimg" src="img/battery_label.png" alt="Battery with label (object of the declaration)" loading="lazy" decoding="async" style="max-width:400px;margin:0"></div>
       </div></div>
       <div class="row"><div class="k">5.</div><div class="v">%(DOC5)s</div></div>
       <div class="row"><div class="k">6.</div><div class="v">%(DOC6)s<div style="margin-top:6px">%(DOC6STD)s</div></div></div>
@@ -240,7 +245,7 @@ f = {
     "EMAIL": "info@ept-battery.com",  # per user 2026-12-09 ruling (PDF original info2@)
     "CATEGORY": "Portable Batteries", "TYPE": "battery pack", "RECHARGE": "rechargeable",
     "PNAME": "Cylindrical Lithium-ion Battery",
-    "POLARITY": 'Red“+” Black“-” Yellow“T”',
+    "POLARITY": '1INR19/51&nbsp; Red“+” Black“-” Yellow“T”',
     "WEIGHT": "35.8±3g",
     "CHEM": "LiCoO2、NCM、C、LiPF6、Cu、Al、Ni",
     "MAINCOMP": "Ni、Co、C、Li",
@@ -281,16 +286,18 @@ plain = re.sub(r"\s+", " ", plain)
 def norm(x):
     return re.sub(r"\s+", " ", str(x).replace("\xa0", " ").replace("\u200b", "")).strip()
 
-PDF = os.path.join(ROOT, "battery-18500-pse", "src", "..", "..", "battery-18500-pse", "src")  # placeholder
-pdf_txt = os.path.join(ROOT, "battery-18500-pse", "src", "source.txt")
-# use the extracted PDF text if available
-src_text_path = os.path.join(ROOT, "_pdfread18500", "content.txt")
+SRC_DOCX = os.path.join(ROOT, "battery-18500-pse", "src", "source.docx")
+raw_lines = []
+if os.path.exists(SRC_DOCX):
+    import docx as _docx
+    _d = _docx.Document(SRC_DOCX)
+    for _p in _d.paragraphs:
+        raw_lines.extend(_p.text.splitlines())
 lines = []
-if os.path.exists(src_text_path):
-    for ln in open(src_text_path, encoding="utf-8").read().splitlines():
-        ln = norm(ln)
-        if len(ln) >= 4:
-            lines.append(ln)
+for ln in raw_lines:
+    ln = norm(ln)
+    if len(ln) >= 4:
+        lines.append(ln)
 
 # documented deviations: labels not rendered verbatim / user-directed changes
 ALLOWED = {
@@ -316,11 +323,10 @@ ALLOWED = {
     "Date ofissue: 2026.03.12",
     "Name: Evan",
     "Position: Quality Director",
-    # DoC item 4: PDF text wraps across two lines and joins "Object of the
-    # declaration (description ...)" as one label; page renders "Object of the
-    # declaration" as the label and the parenthetical description as the value
-    # (both present verbatim, split only). First physical line listed here.
-    "4.Object of the declaration (description of the battery and identification allowing traceability, and which",
+    # DoC item 4: source puts "Object of the declaration (description ...)" on one
+    # line as a label; page renders "Object of the declaration" as the label and the
+    # parenthetical as the value (both verbatim, only split across DOM nodes).
+    "4.Object of the declaration (description of the battery and identification allowing traceability, and which may, where appropriate, include an image of the battery):",
 }
 def parts_present(ln):
     """A source line is satisfied when it appears verbatim, or when — after
