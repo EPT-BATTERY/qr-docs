@@ -266,7 +266,7 @@ PAGE = """<!DOCTYPE html>
 </html>
 """
 
-DISPLAY_MODEL = "EPT 01198-21700-4S2P-6601198"
+DISPLAY_MODEL = "01198-21700-4S2P-6601198"  # per user 2026-12-09: drop EPT prefix from Model
 CAP = "8700mAh"  # Rated capacity from sheet F9/C14 (label: Typical 9000 / Rated 8700)
 DOCNO = "DOC-EPT 21700-261209"  # G3 verbatim
 
