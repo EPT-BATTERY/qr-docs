@@ -128,16 +128,25 @@ PAGE = """<!DOCTYPE html>
   <section id="waste">
     <div class="sec-head"><span class="num">II</span><h2>Waste Battery Management</h2></div>
     <div class="guide">
-      <h3>1. %(WASTE_1_TITLE)s</h3>
-      <p>%(WASTE_1)s</p>
+      <h3>%(WASTE_A)s</h3>
+      <p>%(WASTE_A_TEXT)s</p>
+      <h3>%(WASTE_B)s</h3>
+      <p>%(WASTE_B_TEXT)s</p>
+      <h3>%(WASTE_C)s</h3>
+      <p>%(WASTE_C_TEXT)s</p>
+      <h3>%(WASTE_D)s</h3>
+      <p>%(WASTE_D_TEXT)s</p>
+      <h3>%(WASTE_E)s</h3>
       <div class="sym" style="text-align:center">
-        <img src="img/symbols.png" alt="Separate collection symbol (crossed-out wheeled bin)" loading="lazy" decoding="async" style="max-width:220px">
-        <p style="font-size:12px;color:var(--ink-2)">%(WASTE_1_SYM)s</p>
+        <img class="docimg" src="img/symbols.png" alt="Separate collection symbol" loading="lazy" decoding="async" style="max-width:220px;margin:0">
+        <p style="font-size:12px;color:var(--ink-2)">%(WASTE_E_SYM1)s</p>
       </div>
-      <h3>2. %(WASTE_2_TITLE)s</h3>
-      <p>%(WASTE_2)s</p>
-      <h3>3. %(WASTE_3_TITLE)s</h3>
-      <p>%(WASTE_3)s</p>
+      <div class="sym" style="text-align:center">
+        <img class="docimg" src="img/ce.png" alt="CE marking" loading="lazy" decoding="async" style="max-width:180px;margin:0">
+        <p style="font-size:12px;color:var(--ink-2)">%(WASTE_E_SYM2)s</p>
+      </div>
+      <h3>%(WASTE_F)s</h3>
+      <p>%(WASTE_F_TEXT)s</p>
     </div>
   </section>
 
@@ -266,10 +275,15 @@ f = {
     "CHEM": v(s1, "C15"), "BATCH_HINT": v(s1, "D10"),
     "PLACE": v(s1, "C11"), "DOM": v(s1, "C12"), "WEIGHT": v(s1, "C13"),
     "CHEMFULL": v(s1, "C15"), "HAZ": v(s1, "C16"), "EXT": v(s1, "C17"), "CRM": v(s1, "C18"),
-    "WASTE_1_TITLE": v(s1, "B22"), "WASTE_1": v(s1, "C22").replace("\n", "<br>"),
-    "WASTE_1_SYM": v(s1, "F22"),
-    "WASTE_2_TITLE": v(s1, "B23"), "WASTE_2": v(s1, "C23").replace("\n", "<br>"),
-    "WASTE_3_TITLE": v(s1, "B25"), "WASTE_3": v(s1, "C25").replace("\n", "<br>"),
+    # Waste Battery Management: a-f (source Sheet1 rows 22-28). Per user 2026-12-09,
+    # rebuilt from the updated source xlsx (old 3-item structure replaced by a-f).
+    "WASTE_A": v(s1, "A22") + " " + v(s1, "B22"), "WASTE_A_TEXT": v(s1, "C22").replace("\n", "<br>"),
+    "WASTE_B": v(s1, "A23") + " " + v(s1, "B23"), "WASTE_B_TEXT": v(s1, "C23").replace("\n", "<br>"),
+    "WASTE_C": v(s1, "A24") + " " + v(s1, "B24"), "WASTE_C_TEXT": v(s1, "C24").replace("\n", "<br>"),
+    "WASTE_D": v(s1, "A25") + " " + v(s1, "B25"), "WASTE_D_TEXT": v(s1, "C25").replace("\n", "<br>"),
+    "WASTE_E": v(s1, "A26") + " " + v(s1, "B26"),
+    "WASTE_E_SYM1": v(s1, "D26"), "WASTE_E_SYM2": v(s1, "D27"),
+    "WASTE_F": v(s1, "A28") + " " + v(s1, "B28"), "WASTE_F_TEXT": v(s1, "C28").replace("\n", "<br>"),
     "DOCNO": DOCNO,
     "DOC_1_TITLE": v(d, "B4"), "DOC1_CAT": v(d, "D4"), "DOC1_PNAME": v(d, "D5"),
     "DOC1_MODEL": DISPLAY_MODEL, "DOC1_VOLT": v(d, "D6"), "DOC1_CAP": CAP,
@@ -307,6 +321,10 @@ ALLOWED = {
     "Ⅱ.Waste Battery Management",
     "EU Declaration of Conformity",   # rendered as section head without the A2 literal
     "16+64",                          # K8 stray cell, not compliance content
+    # New Sheet1 A30/A31 (row after Waste, section III intro). User asked on
+    # 2026-12-09 to update ONLY the Waste section; section III left untouched.
+    "Ⅲ.EU Declaration of Conformity",
+    "This product has been assessed and is confirmed to comply with the enforceable requirements of Article 6 (Restrictions on substances) and Article 13 (labelling and general information) of Regulation (EU) 2023/1542 of the European Parliament and of the Council on the sustainability, safety, labelling and information of batteries.",
 }
 missing = []
 for ws in (s1, d):
