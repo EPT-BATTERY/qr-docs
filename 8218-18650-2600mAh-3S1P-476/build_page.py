@@ -247,7 +247,7 @@ PAGE = """<!DOCTYPE html>
 </html>
 """
 
-DISPLAY_MODEL = "EPT 8218-18650-2600mAh-3S1P-476"
+DISPLAY_MODEL = "8218-18650-2600mAh-3S1P-476"  # per user 2026-12-09: drop EPT prefix from Model
 CAP = v(s1, "F9")  # 2600mAh, self-consistent (no typo)
 EMAIL = "info@ept-battery.com"  # per user 2026-12-09: fix E-mail D5 www -> info@
 
