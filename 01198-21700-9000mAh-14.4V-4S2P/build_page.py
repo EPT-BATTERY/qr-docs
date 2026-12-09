@@ -6,8 +6,9 @@ Source xlsx: Sheet1 + 'DOC (2)'.
   - File name says 9000mAh (Typical capacity on the battery label); sheet Rated
     capacity = 8700mAh, and 14.4V x 8.7Ah = 125.28Wh — self consistent. Page uses
     Rated 8700mAh. Battery-label photo confirms: Typical 9000 / Rated 8700 / 125.28Wh.
-  - Display model (no explicit user ruling this round): EPT + customer code 01198
-    + model 21700-4S2P + part no 6601198, per standing convention.
+  - Display model: '21700-4S2P-6601198' per source xlsx G8 / G5 and the source
+    PDF DoC. Per user 2026-12-09: drop EPT prefix and customer code 01198;
+    Model shows exactly the file's model string.
   - DOC number G3 'DOC-EPT 21700-261209' kept verbatim (DOC not tied to model).
   - Conformity marking: CE + crossed-bin only (image1 / image2); no PSE/KC.
   - E-mail corrected to info@ept-battery.com per user 2026-12-09 (Sheet1 D5 had www.ept-battery.com).
@@ -266,7 +267,7 @@ PAGE = """<!DOCTYPE html>
 </html>
 """
 
-DISPLAY_MODEL = "01198-21700-4S2P-6601198"  # per user 2026-12-09: drop EPT prefix from Model
+DISPLAY_MODEL = "21700-4S2P-6601198"  # per user 2026-12-09: Model per source PDF (Sheet1 G8 / DoC G5), drop customer code 01198
 CAP = "8700mAh"  # Rated capacity from sheet F9/C14 (label: Typical 9000 / Rated 8700)
 DOCNO = "DOC-EPT 21700-261209"  # G3 verbatim
 
