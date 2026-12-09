@@ -10,7 +10,7 @@ Source xlsx: Sheet1 + 'DOC (2)'.
     + model 21700-4S2P + part no 6601198, per standing convention.
   - DOC number G3 'DOC-EPT 21700-261209' kept verbatim (DOC not tied to model).
   - Conformity marking: CE + crossed-bin only (image1 / image2); no PSE/KC.
-  - E-mail D5 'www.ept-battery.com' kept verbatim (no user change requested).
+  - E-mail corrected to info@ept-battery.com per user 2026-12-09 (Sheet1 D5 had www.ept-battery.com).
 
 Template: 18650 3-item Waste skeleton (EN single file, batch bare query, blank default).
 Images: symbols.png (crossed bin, waste item1), ce.png + bin.png (DoC conformity),
@@ -260,7 +260,7 @@ DOCNO = "DOC-EPT 21700-261209"  # G3 verbatim
 f = {
     "STYLE": style,
     "MFR": v(s1, "D2"), "TRADEMARK": v(s1, "D3"), "ADDR": v(s1, "D4"),
-    "EMAIL": v(s1, "D5"), "POSTAL": str(v(s1, "G5")), "SITE": v(s1, "D6"),
+    "EMAIL": "info@ept-battery.com", "POSTAL": str(v(s1, "G5")), "SITE": v(s1, "D6"),  # per user 2026-12-09: fix E-mail D5 www -> info@
     "CATEGORY": v(s1, "D7"), "PNAME": v(s1, "D8"), "MODEL": DISPLAY_MODEL,
     "VOLT": v(s1, "D9"), "CAP": CAP, "ENERGY": v(s1, "H9"),
     "CHEM": v(s1, "C15"), "BATCH_HINT": v(s1, "D10"),
