@@ -130,7 +130,7 @@ window.I18N = {
   "en": {
     "langLabel": "Language",
     "siteTitle": "Product Compliance Information",
-    "heroTitle": "Rechargeable Li-ion Battery",
+    "heroTitle": "Rechargeable Li-ion Battery Pack",
     "heroSubtitle": "Product compliance and battery management information in accordance with Regulation (EU) 2023/1542",
     "navGeneral": "General Information",
     "navWaste": "Waste Battery Management",
