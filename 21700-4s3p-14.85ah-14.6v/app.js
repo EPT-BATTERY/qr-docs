@@ -29,7 +29,7 @@
     { num: 4, l: 'lblDateMan', v: '@valDateMan' },
     { num: 5, l: 'lblWeight', v: 'Approx. 1030g' },
     { num: 6, l: 'lblCapacity', v: '14.85Ah' },
-    { num: 7, l: 'lblChemical', v: 'Li-ion NCM' },
+    { num: 7, l: 'lblChemical', v: 'Li-ion NMC' },
     { num: 8, l: 'lblHazardous', v: '@valHazardous' },
     { num: 9, l: 'lblExtinguishing', v: 'Dry powder fire extinguishers, carbon dioxide fire extinguishers' },
     { num: 10, l: 'lblRaw', v: 'Li:2.6% Al:5%,Cu:8.5%,Fe:9%,Ni:11%,Co :3.2%,Mn:2.7%,C:26%' }
@@ -40,7 +40,7 @@
     { l: 'lblNominalVoltage', v: '14.6V' },
     { l: 'lblRatedCapacity', v: '14.85Ah' },
     { l: 'lblRatedEnergy', v: '216.81Wh' },
-    { l: 'lblChemical', v: 'Li-ion NCM' },
+    { l: 'lblChemical', v: 'Li-ion NMC' },
     { l: 'lblWeight', v: 'Approx. 1030g' }
   ];
 
