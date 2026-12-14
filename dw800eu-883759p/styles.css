@@ -297,3 +297,6 @@ a:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outlin
   .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; page-break-inside: avoid; }
   body { background: #fff; font-size: 12px; }
 }
+
+.image-card.doc-image { margin-top: 16px; }
+.image-card.doc-image img { height: 460px; }
