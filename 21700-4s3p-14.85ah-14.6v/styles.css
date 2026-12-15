@@ -130,6 +130,8 @@ a:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outlin
 .symbol-card figcaption { margin-top: 6px; font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1.3; }
 .image-card.stamp { margin-top: 14px; max-width: 280px; }
 .image-card.stamp img { height: 200px; }
+.image-card.doc-object { margin-top: 12px; max-width: 420px; }
+.image-card.doc-object img { height: auto; aspect-ratio: 4 / 3; }
 
 .lightbox {
   position: fixed; inset: 0; z-index: 100; display: none;
