@@ -28,7 +28,7 @@
     { num: 3, l: 'lblPlace', v: '@valPlace' },
     { num: 4, l: 'lblDateMan', v: '@valDateMan' },
     { num: 5, l: 'lblWeight', v: 'Approximately 80g' },
-    { num: 6, l: 'lblCapacity', v: '3700mAh' },
+    { num: 6, l: 'lblCapacity', v: '3700 mAh' },
     { num: 7, l: 'lblChemical', v: 'Li-ion NCA' },
     { num: 8, l: 'lblHazardous', v: '@valHazardous' },
     { num: 9, l: 'lblExtinguishing', v: 'Dry powder fire extinguishers, carbon dioxide fire extinguishers' },
